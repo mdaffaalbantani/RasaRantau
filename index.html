@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Rasa Rantau Digital Food Ordering — pemesanan paket katering, snack box, dessert dan minuman.">
+<meta name="theme-color" content="#173b2b"><title>Rasa Rantau | Digital Food Ordering</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="announcement"><div class="wrap"><span>☎ 0812 3456 7890 &nbsp; · &nbsp; Cilegon, Banten</span><span>Pengiriman terjadwal untuk acara Anda</span></div></div>
+<header><div class="wrap nav">
+<a class="brand" href="#home"><span class="brand-icon">♨</span><span><strong>Rasa Rantau</strong><small>CATERING & SNACK BOX</small></span></a>
+<nav class="navlinks" id="navlinks"><a href="#home">Beranda</a><a href="#menu">Paket Catering</a><a href="#menu">Snack Box</a><a href="#tentang">Tentang Kami</a><a href="#kontak">Kontak</a></nav>
+<div class="nav-actions"><button class="cart-button" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">🛒 Keranjang <span class="cart-count" id="cart-count">0</span></button><button class="menu-toggle" id="menu-toggle" aria-label="Buka menu">☰</button></div>
+</div></header>
+<section class="hero" id="home"><div class="wrap"><div class="hero-content"><span class="eyebrow">DIGITAL FOOD ORDERING</span><h1>Hidangan istimewa,<br><em>untuk setiap momen.</em></h1><p>Pesan katering untuk acara keluarga, rapat, syukuran, dan berbagai kebutuhan. Pilih paket, atur jumlah porsi, tentukan jadwal pengiriman, lalu kirim pesanan dengan mudah.</p><div class="hero-meta"><span>✓ Menu pilihan</span><span>✓ Pesanan terjadwal</span><span>✓ Konfirmasi WhatsApp</span></div><a class="primary" href="#menu">Lihat Paket & Menu →</a></div></div></section>
+<main class="wrap">
+<div class="categories"><button class="category active" data-category="Semua">🍽 Semua Menu</button><button class="category" data-category="Paket Catering">📦 Paket Catering</button><button class="category" data-category="Snack Box">🥐 Snack Box</button><button class="category" data-category="Dessert">🍮 Dessert</button><button class="category" data-category="Minuman">🥤 Minuman</button></div>
+<div class="section-heading" id="menu"><span>Menu pilihan</span><h2>Paket & Sajian Rasa Rantau</h2><p>Pilih menu dan jumlah yang dibutuhkan. Harga dapat disesuaikan oleh pengelola.</p></div>
+<div class="shop"><section><div class="shop-head"><h3>Jelajahi Menu</h3><input class="search" id="search" type="search" placeholder="Cari menu katering..."></div><div class="products" id="products"></div></section>
+<aside class="cart" id="cart"><h3>🛒 Keranjang Pesanan</h3><div id="cart-items"><div class="cart-empty">Keranjang masih kosong.</div></div><div class="totals"><div><span>Jumlah porsi / item</span><b id="total-qty">0</b></div><div><span>Subtotal</span><strong id="subtotal">Rp0</strong></div></div><button class="checkout" id="checkout-btn" onclick="openOrder()" disabled>Lanjutkan Pemesanan →</button><p class="fineprint">Biaya pengiriman dan ketersediaan jadwal akan dikonfirmasi admin.</p></aside>
+</div>
+</main>
+<section class="benefits" id="tentang"><div class="wrap"><div class="section-heading"><span style="color:#e8bd59">Layanan kami</span><h2>Pesan Katering Lebih Praktis</h2><p>Informasi pesanan tersusun agar pelanggan dan admin mudah melakukan konfirmasi.</p></div><div class="benefit-grid"><article class="benefit"><div class="symbol">🍱</div><h3>Pilihan Paket Lengkap</h3><p>Paket makanan, snack box, dessert, dan minuman untuk berbagai jenis acara.</p></article><article class="benefit"><div class="symbol">🗓️</div><h3>Atur Jadwal Pengiriman</h3><p>Pelanggan menentukan tanggal, jam, dan alamat tujuan pengiriman pesanan.</p></article><article class="benefit"><div class="symbol">💬</div><h3>Konfirmasi Pesanan</h3><p>Ringkasan pesanan dikirim ke WhatsApp admin agar dapat diperiksa dan dikonfirmasi.</p></article></div></div></section>
+<footer id="kontak"><div class="wrap footer-row"><div><strong>Rasa Rantau</strong><br><small>Catering & Snack Box · Cilegon, Banten</small></div><div><small>Kontak: 0812 3456 7890<br>© <span id="year"></span> Rasa Rantau</small></div><a href="#" id="history-link"><small>Riwayat pesanan perangkat ini</small></a></div></footer>
+<div class="modal-backdrop" id="order-modal"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title">Data Pemesanan</h2><button class="close" type="button" onclick="closeOrder()" aria-label="Tutup">×</button></div><p class="modal-intro">Lengkapi informasi pelanggan dan jadwal pengiriman.</p>
+<form id="order-form"><div class="form-grid">
+<div class="field"><label for="customer-name">Nama pelanggan *</label><input id="customer-name" required placeholder="Nama lengkap"></div>
+<div class="field"><label for="customer-phone">Nomor WhatsApp *</label><input id="customer-phone" type="tel" required placeholder="08xxxxxxxxxx"></div>
+<div class="field full"><label for="customer-address">Alamat pengiriman *</label><textarea id="customer-address" required placeholder="Alamat lengkap, nama gedung, dan patokan"></textarea></div>
+<div class="field"><label for="delivery-date">Tanggal pengiriman *</label><input id="delivery-date" type="date" required></div>
+<div class="field"><label for="delivery-time">Jam pengiriman *</label><input id="delivery-time" type="time" required></div>
+<div class="field"><label for="event-type">Jenis acara</label><select id="event-type"><option>Acara keluarga</option><option>Meeting / kantor</option><option>Seminar / pelatihan</option><option>Arisan / syukuran</option><option>Ulang tahun</option><option>Lainnya</option></select></div>
+<div class="field"><label for="payment">Metode pembayaran</label><select id="payment"><option>Konfirmasi dengan admin</option><option>Transfer bank</option><option>Tunai</option></select></div>
+<div class="field full"><label for="customer-note">Catatan tambahan</label><textarea id="customer-note" placeholder="Contoh: sambal dipisah, kirim sebelum acara dimulai..."></textarea></div>
+</div><div class="summary" id="order-summary"></div><div class="modal-actions"><button class="back" type="button" onclick="closeOrder()">Kembali</button><button class="checkout" type="submit">Kirim Pesanan via WhatsApp ↗</button></div><p class="notice">Pesanan akan dicatat pada browser ini dan ringkasannya disiapkan untuk dikirim ke WhatsApp admin.</p></form></section></div>
+<script src="js/app.js"></script>
+</body></html>
